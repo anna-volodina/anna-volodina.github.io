@@ -429,6 +429,13 @@ main{position:relative;z-index:1}
 footer{position:relative;z-index:3;background:#fff;text-align:center;padding:26px 20px max(40px,calc(env(safe-area-inset-bottom) + 24px));font-size:14px;color:#5b5560}
 .jn::before{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,0),#fff)}
 .jn .wrap{z-index:2}
+
+/* швидкодія: прибираємо важке розмиття великих панелей */
+.pg>.wrap,.rs>.wrap,.cs>.wrap,.rvw>.wrap,.fw>.wrap,.mn>.wrap,.cs .rail,.an .tx{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(255,255,255,.9)!important}
+.qt .in{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(255,255,255,.88)!important}
+#bgfx img{filter:none!important;will-change:opacity}
+#bgfx{contain:strict}
+.fc,.qw,.ch{will-change:transform}
 </style>
 <section class="jn" id="join" data-bg="window"><img src="window.jpg" alt="" loading="lazy"><div class="wrap rv">
 <h2>Займи своє <em>місце</em></h2>
@@ -490,8 +497,8 @@ const tm=(performance.now()-t0)/1000;
 FC.forEach((c,i)=>{const f=FR[i],st=i*.07,k=ez(cl((inn-st)/.5));const [px,py]=POS[i];
 const tx=px*W,ty=py*H,flo=Math.sin(tm*.8+f.fl)*6;const drift=mob?0:(P-.8)*-20*(i%3+1);
 const x=tx+f.sx*W*(1-k),y=ty+f.sy*H*(1-k)+flo+drift;c.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${(f.r*(1-k)+(i%2?2:-2)).toFixed(1)}deg)`;c.style.opacity=k.toFixed(2)})};
-const loop=()=>{const r=fly.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)fu();requestAnimationFrame(loop)};
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(loop);}
+let vis=false,run=false;const loop=()=>{if(!vis){run=false;return}fu();requestAnimationFrame(loop)};
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!run){run=true;requestAnimationFrame(loop)}}).observe(fly)}}
 {const lb=document.getElementById('lbx'),li=document.getElementById('lbi');document.querySelectorAll('.fc').forEach(c=>c.addEventListener('click',()=>{const im=c.querySelector('img');li.src=im.src;li.alt=im.alt;lb.hidden=false}));const cl=()=>lb.hidden=true;document.getElementById('lbc').onclick=cl;lb.onclick=e=>{if(e.target===lb)cl()};addEventListener('keydown',e=>{if(e.key==='Escape')cl()})}
 
 {const V={'fizyka-bazhan':'pv-fizyka-bazhan','retreat':'pv-retreat'};let back=0;
